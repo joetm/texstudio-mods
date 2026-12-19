@@ -89,8 +89,13 @@ knows the main document (it is open, or set as root document).
 
 ### When it updates
 
-When you open, save or close a file, and when you switch tabs. It reads the saved
-files, so unsaved changes are not included. No compilation is needed.
+The count updates when you save (Ctrl+S), open or close a file, and when you switch
+tabs. No compilation is needed.
+
+- It reads the saved files, so it does not change while you type.
+- Citing a work again does not raise the number. Hover over the count to see the total
+  number of citations.
+- If files change outside TeXstudio (Git, Overleaf sync, ...), click the count to refresh it.
 
 | Shown | Meaning |
 |---|---|
