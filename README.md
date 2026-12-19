@@ -70,6 +70,7 @@ exact script. It may also return if TeXstudio crashes before saving its settings
 |---|---|
 | The Custom toolbar is an empty space | The count has not been added to it. Follow steps 2 to 7 of "Put the count on the toolbar". |
 | **Citations** is not listed under **Bibliography** in the settings | Check that the right list shows **All menus**. If it does, the macro has not run yet: click **Cancel**, open a `.tex` file, grant read access if asked, and try again. |
+| The toolbar shows the TeXstudio logo instead of "Citations: 42" | An old version of the macro is installed. Click the logo to get the text back for now, and update the macro as described above. |
 | The count was added, but no toolbar appears | Right-click the menu bar and tick **Custom**. |
 | The count is in the menu bar, right of **Help** | An old version of the macro is installed. Update it as described above. |
 | The permission popup keeps coming back | Choose **Yes, grant permanent read access to everything**, then close TeXstudio normally so that it saves the permission. |
