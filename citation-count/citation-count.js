@@ -158,9 +158,6 @@ function setText(title, details) {
 	var menu = app.getManagedMenu("main/bibliography");
 	var action = app.newManagedAction(menu, "citationcount", title); // updates an existing action
 	action.toolTip = details + "\nClick to recount";
-	// TeXstudio gives toolbar buttons without an icon its own logo, which hides the
-	// text. Put back an empty icon, borrowed from the menu.
-	action.icon = menu.icon;
 	return action;
 }
 
@@ -207,6 +204,19 @@ function refreshSoon() {
 	setTimeout("call refresh()", 150);
 }
 
+// Whenever TeXstudio rebuilds its toolbars, it gives buttons without an icon its own
+// logo, which hides the text. Undo that at once, with an empty icon from the menu.
+function keepTextVisible(action) {
+	var emptyIcon = app.getManagedMenu("main/bibliography").icon;
+	var busy = false;
+	action.changed.connect(function () {
+		if (busy) return; // setting the icon is a change as well
+		busy = true;
+		action.icon = emptyIcon;
+		busy = false;
+	});
+}
+
 if (typeof app !== "undefined" && typeof editor !== "undefined") {
 	if (!app.getManagedAction(ACTION_ID)) { // first run in this session
 		var counter = setText("Citations: \u2013", "");
@@ -214,6 +224,7 @@ if (typeof app !== "undefined" && typeof editor !== "undefined") {
 			if (counter.whatsThis === "denied") counter.whatsThis = "";
 			refresh();
 		});
+		keepTextVisible(counter);
 		app.infoFileSaved.connect(refreshSoon);
 		app.infoFileClosed.connect(refreshSoon);
 		app.setupToolBars(); // toolbars were built before this action existed

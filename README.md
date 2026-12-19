@@ -26,12 +26,18 @@ Click it to recount. The same entry is at the bottom of the **Bibliography** men
 
 **Put the count on the toolbar** (once)
 
-1. Open **Options → Configure TeXstudio...** and tick **Show Advanced Options** at the
+1. Open a `.tex` file first, so that the macro has run.
+2. Open **Options → Configure TeXstudio...** and tick **Show Advanced Options** at the
    bottom left.
-2. Select **Toolbars**. Choose **Custom** in the left list and **All menus** in the right one.
-3. On the right, expand **Bibliography**, select **Citations: ...** (the last entry) and
-   click the left arrow. Click **OK**.
-4. Right-click an empty part of the menu bar or toolbar and tick **Custom**.
+3. Select **Toolbars** on the left.
+4. Above the middle list, make sure **Custom** is selected.
+5. Above the right list, change **Latex/Math menus** to **All menus**.
+6. In the right list, click the small arrow next to **Bibliography** and scroll to its
+   last entry, **Citations: ...**.
+7. Select it and click the left-pointing arrow between the two lists. It now appears in
+   the middle list. Click **OK**.
+8. Right-click an empty part of the menu bar or toolbar and tick **Custom**. This only
+   shows or hides the toolbar; it does not add the count to it.
 
 You can drag the toolbar by its handle to another position.
 
@@ -57,6 +63,16 @@ files it includes, and never writes or sends anything.
 
 The popup returns if the macro's code changes, because the permission is tied to the
 exact script. It may also return if TeXstudio crashes before saving its settings.
+
+### Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| The Custom toolbar is an empty space | The count has not been added to it. Follow steps 2 to 7 of "Put the count on the toolbar". |
+| **Citations** is not listed under **Bibliography** in the settings | Check that the right list shows **All menus**. If it does, the macro has not run yet: click **Cancel**, open a `.tex` file, grant read access if asked, and try again. |
+| The count was added, but no toolbar appears | Right-click the menu bar and tick **Custom**. |
+| The count is in the menu bar, right of **Help** | An old version of the macro is installed. Update it as described above. |
+| The permission popup keeps coming back | Choose **Yes, grant permanent read access to everything**, then close TeXstudio normally so that it saves the permission. |
 
 ### What is counted
 
