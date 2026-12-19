@@ -2,6 +2,13 @@
 
 Macros that extend [TeXstudio](https://www.texstudio.org/).
 
+| Macro | Shows on the toolbar |
+|---|---|
+| [Citation count](#citation-count) | `Citations: 42`, the number of distinct works cited |
+| [Word count](#word-count) | `Words: 6,020`, the length of the main text |
+
+Both only read your files. They never change them.
+
 ## Citation count
 
 Shows the number of distinct works cited in your paper on a toolbar:
@@ -132,3 +139,66 @@ Keep document objects (`documents`, `documentManager.currentDocument`, ...) and
 | `citation-count.js` | Source |
 | `build.js` | Packs the source into the macro file |
 | `test.js` | Parser tests |
+
+## Word count
+
+Shows the number of words in the main text on a toolbar, next to the citation count:
+
+```
+[Citations: 34] [Words: 6,020]  New  Open  Save  ...
+```
+
+Hover over it for details and click it to recount. The same entry is at the bottom of
+the **Tools** menu.
+
+### Install
+
+Same steps as for the [citation count](#install), with two differences:
+
+- Import `word-count/word-count.txsMacro`.
+- For the toolbar, the entry is **Words: ...**, the last one under **Tools** (instead of
+  **Bibliography**).
+
+TeXstudio asks for read access once for each macro. The permission popup, the
+troubleshooting table, when it updates, and the meaning of `–` and `?` are the same as for
+the citation count.
+
+### What is counted
+
+The macro removes the LaTeX commands and then counts words like `wc -w`: everything
+between white space is a word. What is left out follows the rule that CHI and DIS publish
+("excluding references, figure/table captions, and appendices"), and tables and figures
+are left out as well.
+
+| Counted | Not counted |
+|---|---|
+| Abstract, headings, body text, lists, footnotes | Title, authors, keywords and everything else before `\begin{document}` |
+| Text in `\input`, `\include`, `\subfile` and `\import` files | Tables, figures, algorithms, code listings, and all captions |
+| Text printed by your own commands, such as `\newcommand{\tool}{Our Tool}` | References, and everything after them |
+| An inline formula, as one word | Displayed equations |
+| A `\url`, as one word | Appendices (from `\appendix` on) |
+| | In-text citations (`\cite`, ...) and numbers from `\ref` |
+| | Comments |
+
+`\todo{...}` text is counted if your paper defines `\todo` so that it prints in the text.
+It is not counted if `\todo` comes from a package such as `todonotes`.
+
+### Accuracy
+
+Word counts differ between tools, so keep a margin below a limit. For one real paper:
+
+| Method | Words |
+|---|---|
+| This macro | 6,020 |
+| TeXcount (text and headings) | 5,821 |
+| `detex`, without floats, then `wc -w` | 6,078 |
+| `pdftotext paper.pdf - \| wc -w` (includes references, tables, captions, appendix) | 9,384 |
+
+- Running `wc -w` on the PDF also counts in-text citations such as "(Smith et al., 2024)".
+- Venues do not all agree on tables. If yours counts table text, add it yourself.
+- Acknowledgements are counted if they come before the references.
+
+### Changing the macro
+
+As for the citation count: edit `word-count/word-count.js`, then run
+`node --test test.js` and `node build.js` in that folder.
