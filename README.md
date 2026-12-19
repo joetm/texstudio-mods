@@ -4,31 +4,44 @@ Macros that extend [TeXstudio](https://www.texstudio.org/).
 
 ## Citation count
 
-Shows the number of distinct works cited in your paper in the menu bar:
+Shows the number of distinct works cited in your paper on a toolbar:
 
 ```
-File  Edit  …  Options  Help  Citations: 42
+File  Edit  Idefix  Tools  LaTeX  ...
+[Citations: 42]  New  Open  Save  ...
 ```
 
-Clicking it shows the details and a manual refresh:
-
-```
-main.tex: 42 works, cited 87 times in 5 files
-Recount now
-```
+Hover over it for details, such as "main.tex: 42 works, cited 87 times in 5 files".
+Click it to recount. The same entry is at the bottom of the **Bibliography** menu.
 
 ### Install
 
+**Import the macro**
+
 1. In TeXstudio, open **Macros → Edit Macros...**
 2. Click **Import** and choose `citation-count/citation-count.txsMacro`.
-3. Click **OK**, then restart TeXstudio (or close and reopen your `.tex` file).
+3. Click **OK**, restart TeXstudio and open a `.tex` file.
 4. TeXstudio asks whether the script may read your files. Choose
    **Yes, grant permanent read access to everything** (see below).
 
-Do not copy the file into `~/.config/texstudio/macro/` while TeXstudio is
-running: TeXstudio rewrites that folder when it exits.
+**Put the count on the toolbar** (once)
 
-To uninstall, delete the macro in **Macros → Edit Macros...** and restart.
+1. Open **Options → Configure TeXstudio...** and tick **Show Advanced Options** at the
+   bottom left.
+2. Select **Toolbars**. Choose **Custom** in the left list and **All menus** in the right one.
+3. On the right, expand **Bibliography**, select **Citations: ...** (the last entry) and
+   click the left arrow. Click **OK**.
+4. Right-click an empty part of the menu bar or toolbar and tick **Custom**.
+
+You can drag the toolbar by its handle to another position.
+
+**Update**: in **Macros → Edit Macros...**, remove the old "Citation count" macro, import
+the new file and restart. The toolbar setting is kept.
+
+**Uninstall**: remove the macro there, remove the entry from the Custom toolbar, and restart.
+
+Do not copy the file into `~/.config/texstudio/macro/` while TeXstudio is running:
+TeXstudio rewrites that folder when it exits.
 
 ### The permission popup
 
@@ -36,7 +49,7 @@ To uninstall, delete the macro in **Macros → Edit Macros...** and restart.
 |---|---|
 | Yes, grant permanent read access to everything | Not asked again, for any file |
 | Yes, allow this reading | Allows one read; asked again on every save, tab switch and included file |
-| No, abort the call | Menu shows `Citations: ?`; not asked again until you click **Recount now** or restart |
+| No, abort the call | Shows `Citations: ?`; not asked again until you click it or restart |
 
 "Everything" means this macro may read any file your user account can read. Other
 macros do not get that access. The macro only reads your main `.tex` file and the
@@ -62,11 +75,11 @@ knows the main document (it is open, or set as root document).
 When you open, save or close a file, and when you switch tabs. It reads the saved
 files, so unsaved changes are not included. No compilation is needed.
 
-| Menu shows | Meaning |
+| Shown | Meaning |
 |---|---|
 | `Citations: 42` | 42 distinct works cited |
 | `Citations: –` | No file open, or the file has never been saved |
-| `Citations: ?` | Read permission was denied; click **Recount now** to be asked again |
+| `Citations: ?` | Read permission was denied; click it to be asked again |
 
 ### Limitations
 
@@ -86,8 +99,7 @@ node --test test.js   # tests the citation parser
 node build.js         # writes citation-count.txsMacro
 ```
 
-Then delete the old macro in TeXstudio and import the new file. Read access has to
-be granted again, because TeXstudio ties it to the exact script.
+Then update the macro in TeXstudio as described above and grant read access again.
 
 Keep document objects (`documents`, `documentManager.currentDocument`, ...) and
 `registerAsBackgroundScript` out of the script: both made TeXstudio 4.7.2 crash.
